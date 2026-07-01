@@ -1,0 +1,17 @@
+[2026-06-29T00:45:50.854+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-29T00:45:50.970+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.calcular_metricas manual__2026-06-29T00:45:43.656117+00:00 map_index=2 [queued]>
+[2026-06-29T00:45:50.999+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.calcular_metricas manual__2026-06-29T00:45:43.656117+00:00 map_index=2 [queued]>
+[2026-06-29T00:45:51.000+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-06-29T00:45:51.035+0000] {taskinstance.py:2330} INFO - Executing <Mapped(_PythonDecoratedOperator): calcular_metricas> on 2026-06-29 00:45:43.656117+00:00
+[2026-06-29T00:45:51.048+0000] {standard_task_runner.py:64} INFO - Started process 598 to run task
+[2026-06-29T00:45:51.057+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'calcular_metricas', 'manual__2026-06-29T00:45:43.656117+00:00', '--job-id', '30', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmp52msitpg', '--map-index', '2']
+[2026-06-29T00:45:51.059+0000] {standard_task_runner.py:91} INFO - Job 30: Subtask calcular_metricas
+[2026-06-29T00:45:51.254+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.calcular_metricas manual__2026-06-29T00:45:43.656117+00:00 map_index=2 [running]> on host 2fd176dcc13e
+[2026-06-29T00:45:52.089+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='calcular_metricas' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:45:43.656117+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-29T00:45:43.656117+00:00'
+[2026-06-29T00:45:52.090+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-29T00:45:53.322+0000] {python.py:237} INFO - Done. Returned value was: [{'categoria': 'electronics', 'preco_medio': 332.5, 'preco_minimo': 64.0, 'preco_maximo': 999.99, 'qtd_produtos': 6}]
+[2026-06-29T00:45:53.323+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-29T00:45:54.271+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=shopbrasil_etl, task_id=calcular_metricas, run_id=manual__2026-06-29T00:45:43.656117+00:00, map_index=2, execution_date=20260629T004543, start_date=20260629T004550, end_date=20260629T004554
+[2026-06-29T00:45:54.516+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-06-29T00:45:54.715+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-29T00:45:54.768+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

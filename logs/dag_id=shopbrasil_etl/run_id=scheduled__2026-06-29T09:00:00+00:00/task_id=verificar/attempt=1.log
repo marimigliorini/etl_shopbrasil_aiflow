@@ -1,0 +1,22 @@
+[2026-07-01T00:40:35.909+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-07-01T00:40:35.961+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.verificar scheduled__2026-06-29T09:00:00+00:00 [queued]>
+[2026-07-01T00:40:35.972+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.verificar scheduled__2026-06-29T09:00:00+00:00 [queued]>
+[2026-07-01T00:40:35.973+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-07-01T00:40:35.989+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): verificar> on 2026-06-29 09:00:00+00:00
+[2026-07-01T00:40:35.996+0000] {standard_task_runner.py:64} INFO - Started process 457 to run task
+[2026-07-01T00:40:36.002+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'verificar', 'scheduled__2026-06-29T09:00:00+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmp1vfmxuw0']
+[2026-07-01T00:40:36.004+0000] {standard_task_runner.py:91} INFO - Job 10: Subtask verificar
+[2026-07-01T00:40:36.090+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.verificar scheduled__2026-06-29T09:00:00+00:00 [running]> on host bd95ce902c11
+[2026-07-01T00:40:36.445+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='verificar' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T09:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T09:00:00+00:00'
+[2026-07-01T00:40:36.446+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-07-01T00:40:36.488+0000] {base.py:84} INFO - Using connection ID 'postgres_lab' for task execution.
+[2026-07-01T00:40:36.500+0000] {sql.py:495} INFO - Running statement: SELECT COUNT(*) FROM metricas_categorias WHERE dag_run_id = %s, parameters: ('scheduled__2026-06-29T09:00:00+00:00',)
+[2026-07-01T00:40:36.507+0000] {sql.py:504} INFO - Rows affected: 1
+[2026-07-01T00:40:36.508+0000] {dag_shopbrasil.py:257} INFO - === VERIFICAÇÃO ===
+[2026-07-01T00:40:36.508+0000] {dag_shopbrasil.py:258} INFO - Registros na tabela para scheduled__2026-06-29T09:00:00+00:00: 4 (esperado: 4)
+[2026-07-01T00:40:36.509+0000] {dag_shopbrasil.py:270} INFO - ✓ Verificação OK!
+[2026-07-01T00:40:36.509+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-07-01T00:40:36.509+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-07-01T00:40:36.527+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=shopbrasil_etl, task_id=verificar, run_id=scheduled__2026-06-29T09:00:00+00:00, execution_date=20260629T090000, start_date=20260701T004035, end_date=20260701T004036
+[2026-07-01T00:40:36.578+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-07-01T00:40:36.601+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

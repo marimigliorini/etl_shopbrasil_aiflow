@@ -1,0 +1,19 @@
+[2026-06-29T00:30:37.787+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-29T00:30:37.867+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.listar_categorias manual__2026-06-29T00:30:33.244165+00:00 [queued]>
+[2026-06-29T00:30:37.882+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.listar_categorias manual__2026-06-29T00:30:33.244165+00:00 [queued]>
+[2026-06-29T00:30:37.883+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-06-29T00:30:37.902+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): listar_categorias> on 2026-06-29 00:30:33.244165+00:00
+[2026-06-29T00:30:37.913+0000] {standard_task_runner.py:64} INFO - Started process 220 to run task
+[2026-06-29T00:30:37.925+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'listar_categorias', 'manual__2026-06-29T00:30:33.244165+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmpoqzxnk6s']
+[2026-06-29T00:30:37.928+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask listar_categorias
+[2026-06-29T00:30:38.075+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.listar_categorias manual__2026-06-29T00:30:33.244165+00:00 [running]> on host 2fd176dcc13e
+[2026-06-29T00:30:38.875+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='listar_categorias' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:30:33.244165+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-29T00:30:33.244165+00:00'
+[2026-06-29T00:30:38.877+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-29T00:30:38.878+0000] {dag_shopbrasil.py:90} INFO - Identificando categorias de produtos
+[2026-06-29T00:30:38.879+0000] {dag_shopbrasil.py:94} INFO - Total de categorias existentes: 20
+[2026-06-29T00:30:38.880+0000] {python.py:237} INFO - Done. Returned value was: ["men's clothing", 'jewelery', 'electronics', "women's clothing"]
+[2026-06-29T00:30:38.881+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-29T00:30:38.967+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=shopbrasil_etl, task_id=listar_categorias, run_id=manual__2026-06-29T00:30:33.244165+00:00, execution_date=20260629T003033, start_date=20260629T003037, end_date=20260629T003038
+[2026-06-29T00:30:39.046+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-06-29T00:30:39.501+0000] {taskinstance.py:3503} INFO - 4 downstream tasks scheduled from follow-on schedule check
+[2026-06-29T00:30:39.504+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

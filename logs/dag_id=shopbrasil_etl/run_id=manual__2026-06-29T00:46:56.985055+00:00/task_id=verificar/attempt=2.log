@@ -1,0 +1,59 @@
+[2026-06-29T00:53:29.592+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-29T00:53:29.670+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.verificar manual__2026-06-29T00:46:56.985055+00:00 [queued]>
+[2026-06-29T00:53:29.694+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.verificar manual__2026-06-29T00:46:56.985055+00:00 [queued]>
+[2026-06-29T00:53:29.695+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 4
+[2026-06-29T00:53:29.718+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): verificar> on 2026-06-29 00:46:56.985055+00:00
+[2026-06-29T00:53:29.731+0000] {standard_task_runner.py:64} INFO - Started process 812 to run task
+[2026-06-29T00:53:29.740+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'verificar', 'manual__2026-06-29T00:46:56.985055+00:00', '--job-id', '51', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmpmps2quzh']
+[2026-06-29T00:53:29.743+0000] {standard_task_runner.py:91} INFO - Job 51: Subtask verificar
+[2026-06-29T00:53:29.889+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.verificar manual__2026-06-29T00:46:56.985055+00:00 [running]> on host 2fd176dcc13e
+[2026-06-29T00:53:30.353+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='verificar' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:46:56.985055+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-29T00:46:56.985055+00:00'
+[2026-06-29T00:53:30.354+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-29T00:53:30.400+0000] {base.py:84} INFO - Using connection ID 'postgres_lab' for task execution.
+[2026-06-29T00:53:30.412+0000] {sql.py:495} INFO - Running statement: SELECT COUNT(*) FROM clima WHERE dag_run_id = %s, parameters: ('manual__2026-06-29T00:46:56.985055+00:00',)
+[2026-06-29T00:53:30.414+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-29T00:53:30.414+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dag_shopbrasil.py", line 226, in verificar
+    resultado = hook.get_first(
+                ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py", line 318, in get_first
+    return self.run(sql=sql, parameters=parameters, handler=fetch_one_handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py", line 442, in run
+    self._run_command(cur, sql_statement, parameters)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/common/sql/hooks/sql.py", line 498, in _run_command
+    cur.execute(sql_statement, parameters)
+psycopg2.errors.UndefinedTable: relation "clima" does not exist
+LINE 1: SELECT COUNT(*) FROM clima WHERE dag_run_id = 'manual__2026-...
+                             ^
+
+[2026-06-29T00:53:30.432+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=shopbrasil_etl, task_id=verificar, run_id=manual__2026-06-29T00:46:56.985055+00:00, execution_date=20260629T004656, start_date=20260629T005329, end_date=20260629T005330
+[2026-06-29T00:53:30.447+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 51 for task verificar (relation "clima" does not exist
+LINE 1: SELECT COUNT(*) FROM clima WHERE dag_run_id = 'manual__2026-...
+                             ^
+; 812)
+[2026-06-29T00:53:30.478+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-06-29T00:53:30.505+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-29T00:53:30.508+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

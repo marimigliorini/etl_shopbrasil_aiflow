@@ -1,0 +1,49 @@
+[2026-06-29T00:45:58.476+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-29T00:45:58.530+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T00:45:43.656117+00:00 [queued]>
+[2026-06-29T00:45:58.542+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T00:45:43.656117+00:00 [queued]>
+[2026-06-29T00:45:58.543+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-06-29T00:45:58.559+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): salvar_resultados> on 2026-06-29 00:45:43.656117+00:00
+[2026-06-29T00:45:58.568+0000] {standard_task_runner.py:64} INFO - Started process 608 to run task
+[2026-06-29T00:45:58.575+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'salvar_resultados', 'manual__2026-06-29T00:45:43.656117+00:00', '--job-id', '33', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmpy4i34m0r']
+[2026-06-29T00:45:58.577+0000] {standard_task_runner.py:91} INFO - Job 33: Subtask salvar_resultados
+[2026-06-29T00:45:58.663+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T00:45:43.656117+00:00 [running]> on host 2fd176dcc13e
+[2026-06-29T00:45:59.089+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='salvar_resultados' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:45:43.656117+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-29T00:45:43.656117+00:00'
+[2026-06-29T00:45:59.090+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-29T00:45:59.143+0000] {base.py:84} INFO - Using connection ID 'postgres_lab' for task execution.
+[2026-06-29T00:45:59.159+0000] {dag_shopbrasil.py:205} ERROR - Erro ao inserir no banco: 'categoria'
+[2026-06-29T00:45:59.160+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-29T00:45:59.161+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dag_shopbrasil.py", line 182, in salvar_resultados
+    valores = [
+              ^
+  File "/opt/airflow/dags/dag_shopbrasil.py", line 184, in <listcomp>
+    r["categoria"],
+    ~^^^^^^^^^^^^^
+KeyError: 'categoria'
+[2026-06-29T00:45:59.185+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=shopbrasil_etl, task_id=salvar_resultados, run_id=manual__2026-06-29T00:45:43.656117+00:00, execution_date=20260629T004543, start_date=20260629T004558, end_date=20260629T004559
+[2026-06-29T00:45:59.204+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 33 for task salvar_resultados ('categoria'; 608)
+[2026-06-29T00:45:59.230+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-06-29T00:45:59.279+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-29T00:45:59.282+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,21 @@
+[2026-06-29T01:11:03.780+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-29T01:11:03.846+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T01:10:34.635014+00:00 [queued]>
+[2026-06-29T01:11:03.861+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T01:10:34.635014+00:00 [queued]>
+[2026-06-29T01:11:03.862+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-06-29T01:11:03.883+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): salvar_resultados> on 2026-06-29 01:10:34.635014+00:00
+[2026-06-29T01:11:03.891+0000] {standard_task_runner.py:64} INFO - Started process 396 to run task
+[2026-06-29T01:11:03.900+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'shopbrasil_etl', 'salvar_resultados', 'manual__2026-06-29T01:10:34.635014+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/dag_shopbrasil.py', '--cfg-path', '/tmp/tmp1t_p1dyg']
+[2026-06-29T01:11:03.901+0000] {standard_task_runner.py:91} INFO - Job 27: Subtask salvar_resultados
+[2026-06-29T01:11:04.027+0000] {task_command.py:426} INFO - Running <TaskInstance: shopbrasil_etl.salvar_resultados manual__2026-06-29T01:10:34.635014+00:00 [running]> on host 083742d49cac
+[2026-06-29T01:11:04.586+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='lab' AIRFLOW_CTX_DAG_ID='shopbrasil_etl' AIRFLOW_CTX_TASK_ID='salvar_resultados' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T01:10:34.635014+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-29T01:10:34.635014+00:00'
+[2026-06-29T01:11:04.587+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-29T01:11:04.685+0000] {base.py:84} INFO - Using connection ID 'postgres_lab' for task execution.
+[2026-06-29T01:11:04.705+0000] {dag_shopbrasil.py:166} INFO - Data de execução do contexto: ('2026-06-29',)
+[2026-06-29T01:11:04.711+0000] {dag_shopbrasil.py:200} INFO - ✓ 4 registros inseridos na tabela 'metricas_categorias'
+[2026-06-29T01:11:04.711+0000] {dag_shopbrasil.py:201} INFO -   run_id: manual__2026-06-29T01:10:34.635014+00:00 | data: 2026-06-29
+[2026-06-29T01:11:04.712+0000] {python.py:237} INFO - Done. Returned value was: 4
+[2026-06-29T01:11:04.712+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-29T01:11:04.822+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=shopbrasil_etl, task_id=salvar_resultados, run_id=manual__2026-06-29T01:10:34.635014+00:00, execution_date=20260629T011034, start_date=20260629T011103, end_date=20260629T011104
+[2026-06-29T01:11:04.855+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-06-29T01:11:04.902+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-29T01:11:04.905+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
